@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+	<TabulaRasa.UpdateDef Abstract="true" Name="CallofCthulhuIndustrialAge_UpdateInfoBase">
+		<linkUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=3539738188</linkUrl>
+		<banner>UpdateInfo/CallofCthulhuIndustrialAge</banner>
+	</TabulaRasa.UpdateDef>
+	<TabulaRasa.UpdateDef ParentName="CallofCthulhuIndustrialAge_UpdateInfoBase" MayRequire="neronix17.toolbox">
+		<defName>CallofCthulhuIndustrialAge_1_6_0</defName>
+		<date>2026/12/20</date>
+		<content>This mod has been re-released for the new version of the game. This version will remain but will not be updated further.</content>
+	</TabulaRasa.UpdateDef>
+</Defs>
+
