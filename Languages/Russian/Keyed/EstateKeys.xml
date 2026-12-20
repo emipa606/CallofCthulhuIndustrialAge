@@ -18,5 +18,6 @@
   <CCIA.Listening>Слушать радио.</CCIA.Listening>
   <CCIA.TurningOff>Выключение радио.</CCIA.TurningOff>
   <CCIA.PlaceUnderRoof>Должен помещаться под крышу</CCIA.PlaceUnderRoof>
+  <CCIA.PlaceOnTopOfWall>Должно быть размещено на стене</CCIA.PlaceOnTopOfWall>
   <CCIA.RestoredSanity>{0} восстановил здравый смысл, используя {1}</CCIA.RestoredSanity>
 </LanguageData>

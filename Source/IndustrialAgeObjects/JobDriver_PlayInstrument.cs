@@ -4,7 +4,6 @@ using Cthulhu;
 using RimWorld;
 using Verse;
 using Verse.AI;
-//using VerseBase;
 
 namespace IndustrialAge.Objects;
 
@@ -13,7 +12,7 @@ public class JobDriver_PlayInstrument : JobDriver
     private readonly HediffDef sanityLossHediff;
     private readonly float sanityRestoreRate = 0.1f;
 
-    public override bool TryMakePreToilReservations(bool debug)
+    public override bool TryMakePreToilReservations(bool errorOnFailed)
     {
         return true;
     }

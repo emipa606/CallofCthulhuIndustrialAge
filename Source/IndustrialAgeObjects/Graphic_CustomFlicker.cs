@@ -31,22 +31,12 @@ public class Graphic_CustomFlicker : Graphic_Collection
         var num2 = 0;
         var num3 = 0;
         var num4 = 1f;
-        //CompFireOverlay = null;
         if (thing != null)
         {
             num += Mathf.Abs(thing.thingIDNumber ^ 8453458);
             num2 = num / BaseTicksPerFrameChange;
             num3 = Mathf.Abs(num2 ^ (thing.thingIDNumber * 391)) % subGraphics.Length;
             num4 = drawSize.x;
-            //Fire = thing as Fire;
-            //if (fire != null)
-            //{
-            //    num4 = fire.fireSize;
-            //}
-            //else if (compFireOverlay != null)
-            //{
-            //    num4 = compFireOverlay.Props.fireSize;
-            //}
         }
 
         if (num3 < 0 || num3 >= subGraphics.Length)
@@ -61,10 +51,6 @@ public class Graphic_CustomFlicker : Graphic_Collection
                 GenRadial.MaxRadialPatternRadius;
         a *= MaxOffset;
         var vector = loc + (a * num4);
-        //if (compFireOverlay != null)
-        //{
-        //    vector += compFireOverlay.Props.offset;
-        //}
         var s = new Vector3(num5, 1f, num5);
         Matrix4x4 matrix = default;
         matrix.SetTRS(vector, Quaternion.identity, s);

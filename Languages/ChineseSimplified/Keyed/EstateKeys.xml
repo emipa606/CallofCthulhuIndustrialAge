@@ -18,5 +18,6 @@
   <CCIA.Listening>听收音机</CCIA.Listening>
   <CCIA.TurningOff>关闭收音机。</CCIA.TurningOff>
   <CCIA.PlaceUnderRoof>必须置于屋顶之下</CCIA.PlaceUnderRoof>
+  <CCIA.PlaceOnTopOfWall>必须放置在墙上</CCIA.PlaceOnTopOfWall>
   <CCIA.RestoredSanity>{0}利用{1}恢复了一些理智</CCIA.RestoredSanity>
 </LanguageData>

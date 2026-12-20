@@ -16,9 +16,9 @@ public class Building_Refrigerator : Building_Storage, IStoreSettingsParent
     private const float lowPowerConsumptionFactor = 0.1f;
     private const float temperatureChangeRate = 0.116923077f;
     private const float energyPerSecond = 12f;
+    private StorageSettings curStorageSettings;
 
     private float currentTemp = float.MinValue;
-    private StorageSettings curStorageSettings;
     private float idealTemp = float.MinValue;
     private bool operatingAtHighPower;
 
@@ -61,19 +61,17 @@ public class Building_Refrigerator : Building_Storage, IStoreSettingsParent
         return curStorageSettings;
     }
 
-    public override void SpawnSetup(Map map, bool bla)
+    public override void SpawnSetup(Map map, bool respawningAfterLoad)
     {
-        base.SpawnSetup(map, bla);
+        base.SpawnSetup(map, respawningAfterLoad);
         PowerTrader = GetComp<CompPowerTrader>();
         Glower = GetComp<CompGlower>();
         curStorageSettings = new StorageSettings();
         curStorageSettings.CopyFrom(def.building.fixedStorageSettings);
-        foreach (var thingDef in DefDatabase<ThingDef>.AllDefs.Where(x => x.HasComp(typeof(CompRottable))))
+        foreach (var thingDef in DefDatabase<ThingDef>.AllDefs.Where(x =>
+                     x.HasComp(typeof(CompRottable)) && !curStorageSettings.filter.Allows(x)))
         {
-            if (!curStorageSettings.filter.Allows(thingDef))
-            {
-                curStorageSettings.filter.SetAllow(thingDef, true);
-            }
+            curStorageSettings.filter.SetAllow(thingDef, true);
         }
     }
 
@@ -180,7 +178,7 @@ public class Building_Refrigerator : Building_Storage, IStoreSettingsParent
     }
 
 
-    private float RoundedToCurrentTempModeOffset(float celsiusTemp)
+    private static float RoundedToCurrentTempModeOffset(float celsiusTemp)
     {
         var num = GenTemperature.CelsiusToOffset(celsiusTemp, Prefs.TemperatureMode);
         num = Mathf.RoundToInt(num);

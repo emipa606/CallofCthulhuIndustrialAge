@@ -61,7 +61,6 @@ public class Building_Gramophone : Building
 
     // Component references (will be set in 'SpawnSetup()')
     // CompMusicPlayer  - This makes it possible for your building to play music. You can start and stop the music.
-    //private CompMusicPlayer musicComp;
 
     private readonly string txtStatus = "CCIA.Status".Translate();
 
@@ -121,13 +120,12 @@ public class Building_Gramophone : Building
     /// <summary>
     ///     Do something after the object is spawned
     /// </summary>
-    public override void SpawnSetup(Map map, bool flip)
+    public override void SpawnSetup(Map map, bool respawningAfterLoad)
     {
         // Do the work of the base class (Building)
-        base.SpawnSetup(map, flip);
+        base.SpawnSetup(map, respawningAfterLoad);
 
         // Get refferences to the components CompPowerTrader and CompGlower
-        //SetMusicPlayer();
         listenableCells = ListenableCellsAround(Position, map);
     }
 
@@ -151,7 +149,6 @@ public class Building_Gramophone : Building
         stateOld = state;
 
         // Get refferences to the components CompPowerTrader and CompGlower
-        //SetMusicPlayer();
         if (Scribe.mode != LoadSaveMode.PostLoadInit)
         {
             return;
@@ -193,8 +190,6 @@ public class Building_Gramophone : Building
         }
 
         // Add your own strings (caution: string shouldn't be more than 5 lines (including base)!)
-        //stringBuilder.Append("Power output: " + powerComp.powerOutput + " W");
-        //stringBuilder.AppendLine();
         if (stringBuilder.Length > 0)
         {
             stringBuilder.AppendLine();
@@ -202,21 +197,21 @@ public class Building_Gramophone : Building
 
         stringBuilder.Append($"{txtStatus} "); // <= TRANSLATION
 
-        // State -> Off: Add text 'Off' (Translation from active language file)
-        if (state == State.off)
+        switch (state)
         {
-            stringBuilder.Append(txtOff); // <= TRANSLATION
-        }
+            // State -> Off: Add text 'Off' (Translation from active language file)
+            case State.off:
+                stringBuilder.Append(txtOff); // <= TRANSLATION
+                break;
+            // State -> On: Add text 'On' (Translation from active language file)
+            case State.on:
+                stringBuilder.Append(txtOn); // <= TRANSLATION
 
-        // State -> On: Add text 'On' (Translation from active language file)
-        if (state == State.on)
-        {
-            stringBuilder.Append(txtOn); // <= TRANSLATION
+                stringBuilder.AppendLine();
+                stringBuilder.Append($"{txtPlaying} ");
 
-            stringBuilder.AppendLine();
-            stringBuilder.Append($"{txtPlaying} ");
-
-            stringBuilder.Append(currentTuneDef);
+                stringBuilder.Append(currentTuneDef);
+                break;
         }
 
         // return the complete string
@@ -312,7 +307,7 @@ public class Building_Gramophone : Building
         }
 
         var tempList = tuneScape.TuneDefCache.ToList();
-        playlist = [..tempList.InRandomOrder()];
+        playlist = [.. tempList.InRandomOrder()];
         return true;
     }
 
@@ -324,13 +319,10 @@ public class Building_Gramophone : Building
     private bool TryResolveNextTrack(out TuneDef tuneDef)
     {
         tuneDef = null;
-        if (playlist.Count == 0)
+        if (playlist.Count == 0 && !TryCreatePlaylist())
         {
-            if (!TryCreatePlaylist())
-            {
-                Log.Error("Unable to create playlist!");
-                return false;
-            }
+            Log.Error("Unable to create playlist!");
+            return false;
         }
 
         TuneDef result = null;
@@ -366,9 +358,7 @@ public class Building_Gramophone : Building
         }
 
         //Establish duration
-        //Cthulhu.Utility.DebugReport("Cur Time:" + Time.time.ToString());
         duration = Time.time + currentTuneDef.durationTime;
-        //Cthulhu.Utility.DebugReport(currentTuneDef.ToString() + " Fin Time:" + duration.ToString());
 
         //Clear old song
         playingSong = null;
@@ -422,12 +412,9 @@ public class Building_Gramophone : Building
 
         RegionTraverser.BreadthFirstTraverse(region, (_, r) => r.door == null, delegate(Region r)
         {
-            foreach (var current in r.Cells)
+            foreach (var current in r.Cells.Where(c => c.InHorDistOf(pos, ListenRadius)))
             {
-                if (current.InHorDistOf(pos, ListenRadius)) //Check within a 7.9 radius
-                {
-                    listenableCells.Add(current);
-                }
+                listenableCells.Add(current);
             }
 
             return false;
@@ -470,11 +457,11 @@ public class Building_Gramophone : Building
     /// <summary>
     ///     All the menu options for the Gramophone.
     /// </summary>
-    /// <param name="myPawn"></param>
+    /// <param name="selPawn"></param>
     /// <returns></returns>
-    public override IEnumerable<FloatMenuOption> GetFloatMenuOptions(Pawn myPawn)
+    public override IEnumerable<FloatMenuOption> GetFloatMenuOptions(Pawn selPawn)
     {
-        if (!myPawn.CanReserve(this, 16))
+        if (!selPawn.CanReserve(this, 16))
         {
             var item = new FloatMenuOption("CannotUseReserved".Translate(), null);
             return new List<FloatMenuOption>
@@ -483,7 +470,7 @@ public class Building_Gramophone : Building
             };
         }
 
-        if (!myPawn.CanReach(this, PathEndMode.InteractionCell, Danger.Some))
+        if (!selPawn.CanReach(this, PathEndMode.InteractionCell, Danger.Some))
         {
             var item2 = new FloatMenuOption("CannotUseNoPath".Translate(), null);
             return new List<FloatMenuOption>
@@ -492,7 +479,7 @@ public class Building_Gramophone : Building
             };
         }
 
-        if (!myPawn.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation))
+        if (!selPawn.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation))
         {
             var item3 = new FloatMenuOption(
                 "CannotUseReason".Translate("IncapableOfCapacity".Translate(PawnCapacityDefOf.Manipulation.label)),
@@ -510,11 +497,8 @@ public class Building_Gramophone : Building
             void action0()
             {
                 Job job = null;
-                if (ListenBuildingUtility.TryFindBestListenCell(this, myPawn, true, out var vec, out var t2))
-                {
-                    job = new Job(DefDatabase<JobDef>.GetNamed("ListenToGramophone"), this, vec, t2);
-                }
-                else if (ListenBuildingUtility.TryFindBestListenCell(this, myPawn, false, out vec, out t2))
+                if (ListenBuildingUtility.TryFindBestListenCell(this, selPawn, true, out var vec, out var t2) ||
+                    ListenBuildingUtility.TryFindBestListenCell(this, selPawn, false, out vec, out t2))
                 {
                     job = new Job(DefDatabase<JobDef>.GetNamed("ListenToGramophone"), this, vec, t2);
                 }
@@ -526,7 +510,7 @@ public class Building_Gramophone : Building
 
                 job.targetB = vec;
                 job.targetC = t2;
-                if (myPawn.jobs.TryTakeOrderedJob(job))
+                if (selPawn.jobs.TryTakeOrderedJob(job))
                 {
                     //Lala
                 }
@@ -540,7 +524,7 @@ public class Building_Gramophone : Building
                 {
                     targetA = this
                 };
-                if (myPawn.jobs.TryTakeOrderedJob(job))
+                if (selPawn.jobs.TryTakeOrderedJob(job))
                 {
                     //Lala
                 }
@@ -573,7 +557,7 @@ public class Building_Gramophone : Building
                     targetA = this
                 };
                 currentTuneDef = tuneDef;
-                if (myPawn.jobs.TryTakeOrderedJob(job))
+                if (selPawn.jobs.TryTakeOrderedJob(job))
                 {
                     //Lala
                 }
@@ -632,7 +616,7 @@ public class Building_Gramophone : Building
         // set the old variable
         stateOld = state;
 
-        rareTickWorker -= 1;
+        rareTickWorker -= tickerAmount;
         if (isRadio && rareTickWorker <= 0)
         {
             rareTickWorker = 250;
@@ -644,7 +628,6 @@ public class Building_Gramophone : Building
 
             if (!powerTrader.PowerOn)
             {
-                //Cthulhu.Utility.DebugReport("Radio: Power Off Called");
                 StopMusic();
             }
         }

@@ -3,7 +3,6 @@ using System.Diagnostics;
 using RimWorld;
 using Verse;
 using Verse.AI;
-//using VerseBase;
 
 namespace IndustrialAge.Objects;
 
@@ -11,7 +10,7 @@ public class JobDriver_ListenToGramophone : JobDriver
 {
     private string report = "";
 
-    public override bool TryMakePreToilReservations(bool debug)
+    public override bool TryMakePreToilReservations(bool errorOnFailed)
     {
         return true;
     }
@@ -32,11 +31,6 @@ public class JobDriver_ListenToGramophone : JobDriver
         {
             report = "CCIA.Listening".Translate();
         }
-
-
-        //yield return Toils_Reserve.Reserve(TargetIndex.A, base.CurJob.def.joyMaxParticipants); //Can we reserve?
-
-        //yield return Toils_Reserve.Reserve(TargetIndex.B, 1);   //Reserve
 
         Toil toil;
         if (TargetC is { HasThing: true, Thing: Building_Bed }) //If we have a bed, do something else.

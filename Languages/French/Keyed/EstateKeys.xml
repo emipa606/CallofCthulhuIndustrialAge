@@ -18,5 +18,6 @@
   <CCIA.Listening>Écouter la radio.</CCIA.Listening>
   <CCIA.TurningOff>Éteindre la radio.</CCIA.TurningOff>
   <CCIA.PlaceUnderRoof>Doit être placé sous le toit</CCIA.PlaceUnderRoof>
+  <CCIA.PlaceOnTopOfWall>Doit être placé sur un mur</CCIA.PlaceOnTopOfWall>
   <CCIA.RestoredSanity>{0} a rétabli un peu de raison en utilisant la {1}</CCIA.RestoredSanity>
 </LanguageData>

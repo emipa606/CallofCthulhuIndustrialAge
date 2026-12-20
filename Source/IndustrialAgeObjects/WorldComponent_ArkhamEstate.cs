@@ -13,7 +13,6 @@ internal class WorldComponent_ArkhamEstate(World world) : WorldComponent(world)
     {
         base.WorldComponentTick();
 
-        //Log.Message("UtilityWorldObject Arkham Estate Started");
         if (CheckedForRecipes)
         {
             return;
@@ -91,8 +90,6 @@ internal class WorldComponent_ArkhamEstate(World world) : WorldComponent(world)
 
     public override void ExposeData()
     {
-        //Scribe_Collections.Look<CosmicEntity>(ref this.DeityCache, "Deities", LookMode.Deep, new object[0]);
-        //Scribe_Values.Look<bool>(ref this.AreRecipesReady, "AreRecipesReady", false, false);
         base.ExposeData();
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {

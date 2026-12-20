@@ -45,23 +45,20 @@ public class CompBetterRottable : CompRottable
         num2 = Mathf.RoundToInt(num2);
         var num3 = GenTemperature.RotRateAtTemperature(num2);
         var ticksUntilRotAtCurrentTemp = TicksUntilRotAtCurrentTemp;
-        if (num3 < 0.001f)
+        switch (num3)
         {
-            sb.Append("CurrentlyFrozen".Translate() + ".");
-        }
-        else
-        {
-            if (num3 < 0.999f)
-            {
+            case < 0.001f:
+                sb.Append("CurrentlyFrozen".Translate() + ".");
+                break;
+            case < 0.999f:
                 sb.Append(
                     "CurrentlyRefrigerated".Translate(ticksUntilRotAtCurrentTemp.ToStringTicksToPeriodVague()) +
                     ".");
-            }
-            else
-            {
+                break;
+            default:
                 sb.Append(
                     "NotRefrigerated".Translate(ticksUntilRotAtCurrentTemp.ToStringTicksToPeriodVague()) + ".");
-            }
+                break;
         }
 
         return sb.ToString().TrimEndNewlines();

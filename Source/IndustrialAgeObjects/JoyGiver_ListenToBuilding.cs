@@ -23,26 +23,24 @@ public class JoyGiver_ListenToBuilding : JoyGiver_InteractBuilding
         return ListenBuildingUtility.CanListenFromBed(pawn, layingDownBed, t);
     }
 
-    public override Job TryGivePlayJob(Pawn pawn, Thing t)
+    public override Job TryGivePlayJob(Pawn pawn, Thing bestGame)
     {
-        if (!ListenBuildingUtility.TryFindBestListenCell(t, pawn, def.desireSit, out var vec, out var t2))
+        if (!ListenBuildingUtility.TryFindBestListenCell(bestGame, pawn, def.desireSit, out var vec, out var t2) &&
+            !ListenBuildingUtility.TryFindBestListenCell(bestGame, pawn, false, out vec, out t2))
         {
-            if (!ListenBuildingUtility.TryFindBestListenCell(t, pawn, false, out vec, out t2))
-            {
-                return null;
-            }
+            return null;
         }
 
         if (t2 == null)
         {
-            return new Job(def.jobDef, t, vec, (Building)null);
+            return new Job(def.jobDef, bestGame, vec, (Building)null);
         }
 
         if (vec != t2.Position)
         {
-            return new Job(def.jobDef, t, vec, t2);
+            return new Job(def.jobDef, bestGame, vec, t2);
         }
 
-        return !pawn.Map.reservationManager.CanReserve(pawn, t2) ? null : new Job(def.jobDef, t, vec, t2);
+        return !pawn.Map.reservationManager.CanReserve(pawn, t2) ? null : new Job(def.jobDef, bestGame, vec, t2);
     }
 }

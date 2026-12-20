@@ -1,10 +1,6 @@
 ﻿using System.Collections.Generic;
 using Verse;
 using Verse.AI;
-//using VerseBase;
-//using RimWorld.Planet;
-//using RimWorld.SquadAI;
-
 
 namespace IndustrialAge.Objects;
 
@@ -14,7 +10,7 @@ public class JobDriver_PlayGramophone : JobDriver
 
     private int Duration { get; } = 400;
 
-    public override bool TryMakePreToilReservations(bool debug)
+    public override bool TryMakePreToilReservations(bool errorOnFailed)
     {
         return true;
     }

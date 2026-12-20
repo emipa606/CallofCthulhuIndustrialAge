@@ -7,7 +7,7 @@ using Verse.AI;
 
 namespace IndustrialAge.Objects;
 
-public class ListenBuildingUtility
+public static class ListenBuildingUtility
 {
     public static bool TryFindBestListenCell(Thing toListen, Pawn pawn, bool desireSit, out IntVec3 result,
         out Building chair)

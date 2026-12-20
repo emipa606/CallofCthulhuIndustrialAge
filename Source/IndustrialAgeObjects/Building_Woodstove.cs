@@ -21,16 +21,6 @@ public class Building_Woodstove : Building_WorkTable
 
     private FloatRange smokeSize = new(0.25f, 0.5f);
 
-//        public override bool UsableNow
-//        {
-//            get
-//            {
-//                return ((this.flickableComp != null && this.flickableComp.SwitchIsOn)) &&
-//                       (this.refuelableComp == null || this.refuelableComp.HasFuel) &&
-//                       (this.breakdownableComp == null || !this.breakdownableComp.BrokenDown);
-//            }
-//        }
-
     public Building_Woodstove()
     {
         billStack = new BillStack(this);
@@ -117,16 +107,6 @@ public class Building_Woodstove : Building_WorkTable
         var position = new Vector3(smokePosX + Rand.Range(-0.1f, 0.1f), 0,
             smokePos.z + Rand.Range(-0.25f, 1.0f));
         FleckMaker.ThrowSmoke(position, Map, Rand.Range(1.5f, 2.5f) * smokeSize.RandomInRange);
-
-        //var moteThrown =
-        //    (MoteThrown)ThingMaker.MakeThing(ThingDef.Named("Mote_Smoke"));
-        //moteThrown.Scale = Rand.Range(1.5f, 2.5f) * smokeSize.RandomInRange;
-        //moteThrown.exactRotation = Rand.Range(-0.5f, 0.5f);
-        //moteThrown.exactPosition = new Vector3(smokePosX + Rand.Range(-0.1f, 0.1f), 0,
-        //    smokePos.z + Rand.Range(-0.25f, 1.0f));
-        //moteThrown.airTimeLeft = 5000f;
-        //moteThrown.SetVelocity(Rand.Range(30, 40), Rand.Range(0.008f, 0.012f));
-        //GenSpawn.Spawn(moteThrown, smokePos, Map);
     }
 
     public override void Tick()
@@ -142,9 +122,9 @@ public class Building_Woodstove : Building_WorkTable
         Scribe_Deep.Look(ref billStack, "billStack", this);
     }
 
-    public override void SpawnSetup(Map map, bool bla)
+    public override void SpawnSetup(Map map, bool respawningAfterLoad)
     {
-        base.SpawnSetup(map, bla);
+        base.SpawnSetup(map, respawningAfterLoad);
         heatPusherComp = GetComp<CompHeatPusher>();
         flickableComp = GetComp<CompFlickable>();
         glowerComp = GetComp<CompGlower>();
@@ -161,9 +141,4 @@ public class Building_Woodstove : Building_WorkTable
         refuelableComp = null;
         breakdownableComp = null;
     }
-
-    //public override Map Map()
-    //{
-    //    return base.Map;
-    //}
 }

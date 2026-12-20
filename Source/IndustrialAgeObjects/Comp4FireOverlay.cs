@@ -16,7 +16,7 @@ public class Comp4FireOverlay : ThingCompCandelabra
     private CompProperties_Fire4Overlay Props => (CompProperties_Fire4Overlay)props;
 
 
-    public override void PostSpawnSetup(bool bla)
+    public override void PostSpawnSetup(bool respawningAfterLoad)
     {
         fireOverlay = parent.TryGetComp<Comp4FireOverlay>();
     }

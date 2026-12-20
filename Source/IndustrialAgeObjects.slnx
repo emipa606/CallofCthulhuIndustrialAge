@@ -6,4 +6,48 @@
     <BuildType Name="Release" />
   </Configurations>
   <Project Path="IndustrialAgeObjects/IndustrialAgeObjects.csproj" />
+  <Folder Name="/XML/1.7/Defs/WorkGiverDefs/">
+    <File Path="../1.7/Defs/WorkGiverDefs/WorkGivers_Estate.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/SoundDefs/">
+    <File Path="../1.7/Defs/SoundDefs/Estate_Vox.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/TuneDefs/">
+    <File Path="../1.7/Defs/TuneDefs/Estate_PianoTunes.xml" />
+    <File Path="../1.7/Defs/TuneDefs/Estate_Tunes.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/RecipeDefs/">
+    <File Path="../1.7/Defs/RecipeDefs/Estate_RecipeWaxCandles.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Tutor/">
+    <File Path="../1.7/Defs/Tutor/Estate_Concepts.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ResearchProjectDefs/">
+    <File Path="../1.7/Defs/ResearchProjectDefs/Estate_Research.xml" />
+    <File Path="../1.7/Defs/ResearchProjectDefs/Estate_ResearchTab.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ThingDefs_Buildings/">
+    <File Path="../1.7/Defs/ThingDefs_Buildings/Estate_Buildings.xml" />
+    <File Path="../1.7/Defs/ThingDefs_Buildings/Estate_BuildingsLighting.xml" />
+    <File Path="../1.7/Defs/ThingDefs_Buildings/Estate_BuildingsMusic.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Joy/">
+    <File Path="../1.7/Defs/Joy/JoyGivers_Estate.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ThingDefs_Item/">
+    <File Path="../1.7/Defs/ThingDefs_Item/Estate_Wax.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Patches/">
+    <File Path="../1.7/Patches/Cults_CandlePatch.xml" />
+    <File Path="../1.7/Patches/TelescopePatch.xml" />
+  </Folder>
+  <Folder Name="/XML/Languages/English/Keyed/">
+    <File Path="../Languages/English/Keyed/EstateKeys.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/JobDefs/">
+    <File Path="../1.7/Defs/JobDefs/JobDefs_Estate.xml" />
+  </Folder>
+  <Folder Name="/XML/About/">
+    <File Path="../About/about.xml" />
+  </Folder>
 </Solution>

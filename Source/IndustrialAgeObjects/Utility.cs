@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using System.Text;
 using RimWorld;
 using UnityEngine;
@@ -76,26 +77,6 @@ public static class Utility
         return thing.GetType() == type;
     }
 
-    //public static float GetSanityLossRate(PawnKindDef kindDef)
-    //{
-    //    float sanityLossRate = 0f;
-    //    if (kindDef.ToString() == "ROM_StarVampire")
-    //        sanityLossRate = 0.04f;
-    //    if (kindDef.ToString() == "StarSpawnOfCthulhu")
-    //        sanityLossRate = 0.02f;
-    //    if (kindDef.ToString() == "DarkYoung")
-    //        sanityLossRate = 0.004f;
-    //    if (kindDef.ToString() == "DeepOne")
-    //        sanityLossRate = 0.008f;
-    //    if (kindDef.ToString() == "DeepOneGreat")
-    //        sanityLossRate = 0.012f;
-    //    if (kindDef.ToString() == "MiGo")
-    //        sanityLossRate = 0.008f;
-    //    if (kindDef.ToString() == "Shoggoth")
-    //        sanityLossRate = 0.012f;
-    //    return sanityLossRate;
-    //}
-
     public static bool CapableOfViolence(Pawn pawn, bool allowDowned = false)
     {
         if (pawn == null)
@@ -128,10 +109,6 @@ public static class Utility
 
         s.Append("ActorAvailble: Passed null Check");
         s.AppendLine();
-        //if (!preacher.Spawned)
-        //    return ResultFalseWithReport(s);
-        //s.Append("ActorAvailble: Passed not-spawned check");
-        //s.AppendLine();
         if (preacher.Dead)
         {
             return ResultFalseWithReport(s);
@@ -323,32 +300,32 @@ public static class Utility
     {
         loadedCosmicHorrors = false;
         loadedIndustrialAge = false;
-        foreach (var ResolvedMod in LoadedModManager.RunningMods)
+        foreach (var modName in LoadedModManager.RunningMods.Select(mod => mod.Name))
         {
             if (loadedCosmicHorrors && loadedIndustrialAge && loadedCults)
             {
                 break; //Save some loading
             }
 
-            if (ResolvedMod.Name.Contains("Call of Cthulhu - Cosmic Horrors"))
+            if (modName.Contains("Call of Cthulhu - Cosmic Horrors"))
             {
                 DebugReport("Loaded - Call of Cthulhu - Cosmic Horrors");
                 loadedCosmicHorrors = true;
             }
 
-            if (ResolvedMod.Name.Contains("Call of Cthulhu - Industrial Age"))
+            if (modName.Contains("Call of Cthulhu - Industrial Age"))
             {
                 DebugReport("Loaded - Call of Cthulhu - Industrial Age");
                 loadedIndustrialAge = true;
             }
 
-            if (ResolvedMod.Name.Contains("Call of Cthulhu - Cults"))
+            if (modName.Contains("Call of Cthulhu - Cults"))
             {
                 DebugReport("Loaded - Call of Cthulhu - Cults");
                 loadedCults = true;
             }
 
-            if (!ResolvedMod.Name.Contains("Call of Cthulhu - Factions"))
+            if (!modName.Contains("Call of Cthulhu - Factions"))
             {
                 continue;
             }

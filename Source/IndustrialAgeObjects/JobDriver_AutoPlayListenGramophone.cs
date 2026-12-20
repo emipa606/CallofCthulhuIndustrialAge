@@ -3,28 +3,25 @@ using System.Collections.Generic;
 using RimWorld;
 using Verse;
 using Verse.AI;
-//using VerseBase;
-//using RimWorld.Planet;
-//using RimWorld.SquadAI;
-
 
 namespace IndustrialAge.Objects;
 
 public class JobDriver_AutoPlayListenGramophone : JobDriver
 {
-    public TargetIndex BedIndex = TargetIndex.C;
-    public TargetIndex ChairIndex = TargetIndex.B;
+    private readonly TargetIndex BedIndex = TargetIndex.C;
+    private readonly TargetIndex ChairIndex = TargetIndex.B;
 
-    public TargetIndex GramophoneIndex = TargetIndex.A;
+    private readonly TargetIndex GramophoneIndex = TargetIndex.A;
 
     private string report = "";
 
-    private Building_Gramophone Gramophone => pawn.jobs.curJob.GetTarget(TargetIndex.A).Thing as Building_Gramophone ??
-                                              throw new InvalidOperationException("Gramophone is missing.");
+    private Building_Gramophone Gramophone =>
+        pawn.jobs.curJob.GetTarget(GramophoneIndex).Thing as Building_Gramophone ??
+        throw new InvalidOperationException("Gramophone is missing.");
 
     private int Duration { get; } = 400;
 
-    public override bool TryMakePreToilReservations(bool debug)
+    public override bool TryMakePreToilReservations(bool errorOnFailed)
     {
         return true;
     }
@@ -38,7 +35,7 @@ public class JobDriver_AutoPlayListenGramophone : JobDriver
     public override IEnumerable<Toil> MakeNewToils()
     {
         //Check it out. Can we go there?
-        this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
+        this.FailOnDespawnedNullOrForbidden(GramophoneIndex);
 
         //Wait a minute, is this thing already playing?
         if (!Gramophone.IsOn())
@@ -50,11 +47,11 @@ public class JobDriver_AutoPlayListenGramophone : JobDriver
 
             // Toil 1:
             // Reserve Target (TargetPack A is selected (It has the info where the target cell is))
-            yield return Toils_Reserve.Reserve(TargetIndex.A);
+            yield return Toils_Reserve.Reserve(GramophoneIndex);
 
             // Toil 2:
             // Go to the thing.
-            yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
+            yield return Toils_Goto.GotoThing(GramophoneIndex, PathEndMode.Touch);
 
             // Toil 3:
             // Wind up the gramophone
@@ -63,7 +60,7 @@ public class JobDriver_AutoPlayListenGramophone : JobDriver
                 defaultCompleteMode = ToilCompleteMode.Delay,
                 defaultDuration = Duration
             };
-            wind.WithProgressBarToilDelay(TargetIndex.A);
+            wind.WithProgressBarToilDelay(GramophoneIndex);
             wind.PlaySustainerOrSound(job.targetA.Thing is Building_Radio
                 ? DefDatabase<SoundDef>.GetNamed("Estate_RadioSeeking")
                 : DefDatabase<SoundDef>.GetNamed("Estate_GramophoneWindup"));
@@ -85,21 +82,21 @@ public class JobDriver_AutoPlayListenGramophone : JobDriver
         Toil toil;
         if (TargetC is { HasThing: true, Thing: Building_Bed bed }) //If we have a bed, lie in bed to listen.
         {
-            this.KeepLyingDown(TargetIndex.C);
-            yield return Toils_Reserve.Reserve(TargetIndex.C, bed.SleepingSlotsCount);
-            yield return Toils_Bed.ClaimBedIfNonMedical(TargetIndex.C);
-            yield return Toils_Bed.GotoBed(TargetIndex.C);
-            toil = Toils_LayDown.LayDown(TargetIndex.C, true, false);
+            this.KeepLyingDown(BedIndex);
+            yield return Toils_Reserve.Reserve(BedIndex, bed.SleepingSlotsCount);
+            yield return Toils_Bed.ClaimBedIfNonMedical(BedIndex);
+            yield return Toils_Bed.GotoBed(BedIndex);
+            toil = Toils_LayDown.LayDown(BedIndex, true, false);
             toil.AddFailCondition(() => !pawn.Awake());
         }
         else
         {
             if (TargetC.HasThing)
             {
-                yield return Toils_Reserve.Reserve(TargetIndex.C);
+                yield return Toils_Reserve.Reserve(BedIndex);
             }
 
-            yield return Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.OnCell);
+            yield return Toils_Goto.GotoCell(ChairIndex, PathEndMode.OnCell);
             toil = new Toil();
         }
 
